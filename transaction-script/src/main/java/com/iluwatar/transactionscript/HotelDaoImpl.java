@@ -63,7 +63,7 @@ public class HotelDaoImpl implements HotelDao {
                     }
                     action.accept(createRoom(resultSet));
                     return true;
-                  } catch (Exception e) {
+                  } catch (Exception e) { // TODO: Consider catching specific exception types
                     throw new RuntimeException(e); // NOSONAR
                   }
                 }
@@ -73,11 +73,11 @@ public class HotelDaoImpl implements HotelDao {
               () -> {
                 try {
                   mutedClose(connection, statement, resultSet);
-                } catch (Exception e) {
+                } catch (Exception e) { // TODO: Consider catching specific exception types
                   LOGGER.error(e.getMessage());
                 }
               });
-    } catch (Exception e) {
+    } catch (Exception e) { // TODO: Consider catching specific exception types
       throw new Exception(e.getMessage(), e);
     }
   }
@@ -96,7 +96,7 @@ public class HotelDaoImpl implements HotelDao {
       } else {
         return Optional.empty();
       }
-    } catch (Exception e) {
+    } catch (Exception e) { // TODO: Consider catching specific exception types
       throw new Exception(e.getMessage(), e);
     } finally {
       if (resultSet != null) {
@@ -119,7 +119,7 @@ public class HotelDaoImpl implements HotelDao {
       statement.setBoolean(4, room.isBooked());
       statement.execute();
       return true;
-    } catch (Exception e) {
+    } catch (Exception e) { // TODO: Consider catching specific exception types
       throw new Exception(e.getMessage(), e);
     }
   }
@@ -135,7 +135,7 @@ public class HotelDaoImpl implements HotelDao {
       statement.setBoolean(3, room.isBooked());
       statement.setInt(4, room.getId());
       return statement.executeUpdate() > 0;
-    } catch (Exception e) {
+    } catch (Exception e) { // TODO: Consider catching specific exception types
       throw new Exception(e.getMessage(), e);
     }
   }
@@ -146,7 +146,7 @@ public class HotelDaoImpl implements HotelDao {
         var statement = connection.prepareStatement("DELETE FROM ROOMS WHERE ID = ?")) {
       statement.setInt(1, room.getId());
       return statement.executeUpdate() > 0;
-    } catch (Exception e) {
+    } catch (Exception e) { // TODO: Consider catching specific exception types
       throw new Exception(e.getMessage(), e);
     }
   }
@@ -161,7 +161,7 @@ public class HotelDaoImpl implements HotelDao {
       resultSet.close();
       statement.close();
       connection.close();
-    } catch (Exception e) {
+    } catch (Exception e) { // TODO: Consider catching specific exception types
       throw new Exception(e.getMessage(), e);
     }
   }

@@ -78,7 +78,7 @@ public class DatabaseTransactionHealthIndicator implements HealthIndicator {
           try {
             healthCheckRepository.performTestTransaction();
             return Health.up().build();
-          } catch (Exception e) {
+          } catch (Exception e) { // TODO: Consider catching specific exception types
             LOGGER.error("Database transaction health check failed", e);
             return Health.down(e).build();
           }

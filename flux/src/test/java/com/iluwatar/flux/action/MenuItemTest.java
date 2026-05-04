@@ -37,7 +37,7 @@ class MenuItemTest {
     for (final var menuItem : MenuItem.values()) {
       final var toString = menuItem.toString();
       assertNotNull(toString);
-      assertFalse(toString.trim().isEmpty());
+      assertFalse(toString.isBlank());
     }
   }
 }

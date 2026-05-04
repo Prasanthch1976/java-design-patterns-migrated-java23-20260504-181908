@@ -68,7 +68,7 @@ public class PropertiesFeatureToggleVersion implements Service {
     } else {
       try {
         enhanced = (boolean) properties.get("enhancedWelcome");
-      } catch (Exception e) {
+      } catch (Exception e) { // TODO: Consider catching specific exception types
         throw new IllegalArgumentException("Invalid Enhancement Settings Provided.");
       }
     }

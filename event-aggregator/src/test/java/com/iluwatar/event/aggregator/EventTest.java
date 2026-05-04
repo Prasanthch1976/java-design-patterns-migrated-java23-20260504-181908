@@ -41,7 +41,7 @@ class EventTest {
         .forEach(
             toString -> {
               assertNotNull(toString);
-              assertFalse(toString.trim().isEmpty());
+              assertFalse(toString.isBlank());
             });
   }
 }

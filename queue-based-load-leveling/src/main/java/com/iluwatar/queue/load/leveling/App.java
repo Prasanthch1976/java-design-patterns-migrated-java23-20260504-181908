@@ -109,7 +109,7 @@ public class App {
         LOGGER.info("Executor was shut down and Exiting.");
         executor.shutdownNow();
       }
-    } catch (Exception e) {
+    } catch (Exception e) { // TODO: Consider catching specific exception types
       LOGGER.error(e.getMessage());
     }
   }

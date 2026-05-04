@@ -145,7 +145,7 @@ public class EcommerceApp implements CommandLineRunner {
     try {
       orderService.placeOrder(userId, productId, quantity);
       log.info("Order placed successfully!");
-    } catch (Exception e) {
+    } catch (Exception e) { // TODO: Consider catching specific exception types
       log.info("Error placing order: {}", e.getMessage());
     }
   }

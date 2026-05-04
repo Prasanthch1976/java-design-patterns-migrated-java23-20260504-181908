@@ -54,7 +54,7 @@ public class AlbumPage extends Page {
     try {
       page = this.webClient.getPage(PAGE_URL);
     } catch (IOException e) {
-      e.printStackTrace();
+      e.printStackTrace() // TODO: Consider using proper logging (e.g., java.util.logging or SLF4J);
     }
     return this;
   }
@@ -136,7 +136,7 @@ public class AlbumPage extends Page {
     try {
       cancelButton.click();
     } catch (IOException e) {
-      e.printStackTrace();
+      e.printStackTrace() // TODO: Consider using proper logging (e.g., java.util.logging or SLF4J);
     }
     return new AlbumListPage(webClient);
   }
@@ -151,7 +151,7 @@ public class AlbumPage extends Page {
     try {
       saveButton.click();
     } catch (IOException e) {
-      e.printStackTrace();
+      e.printStackTrace() // TODO: Consider using proper logging (e.g., java.util.logging or SLF4J);
     }
     return this;
   }

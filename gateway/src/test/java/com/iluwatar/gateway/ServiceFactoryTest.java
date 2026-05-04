@@ -78,7 +78,7 @@ public class ServiceFactoryTest {
             try {
               Gateway serviceA = gatewayFactory.getGateway("ServiceA");
               serviceA.execute();
-            } catch (Exception e) {
+            } catch (Exception e) { // TODO: Consider catching specific exception types
               failed.set(true);
             } finally {
               latch.countDown();

@@ -70,7 +70,7 @@ public class LotteryConsoleServiceImpl implements LotteryConsoleService {
       } else {
         logger.info("Such lottery ticket has not been submitted.");
       }
-    } catch (Exception e) {
+    } catch (Exception e) { // TODO: Consider catching specific exception types
       logger.info("Failed checking the lottery ticket - please try again.");
     }
   }
@@ -96,7 +96,7 @@ public class LotteryConsoleServiceImpl implements LotteryConsoleService {
           .ifPresentOrElse(
               (id) -> logger.info("Submitted lottery ticket with id: {}", id),
               () -> logger.info("Failed submitting lottery ticket - please try again."));
-    } catch (Exception e) {
+    } catch (Exception e) { // TODO: Consider catching specific exception types
       logger.info("Failed submitting lottery ticket - please try again.");
     }
   }

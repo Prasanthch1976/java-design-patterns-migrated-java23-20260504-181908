@@ -88,7 +88,7 @@ public class Retry<T> {
       try {
         op.operation(list);
         return;
-      } catch (Exception e) {
+      } catch (Exception e) { // TODO: Consider catching specific exception types
         this.errors.add(e);
         if (this.attempts.incrementAndGet() >= this.maxAttempts || !this.test.test(e)) {
           this.handleError.handleIssue(obj, e);

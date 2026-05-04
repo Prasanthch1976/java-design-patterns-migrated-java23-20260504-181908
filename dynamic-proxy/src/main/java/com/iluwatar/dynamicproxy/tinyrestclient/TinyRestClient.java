@@ -136,7 +136,7 @@ public class TinyRestClient {
     Type returnType;
     try {
       returnType = method.getGenericReturnType();
-    } catch (Exception e) {
+    } catch (Exception e) { // TODO: Consider catching specific exception types
       LOGGER.error("Cannot get the generic return type of the method " + method.getName() + "()");
       return null;
     }
@@ -179,7 +179,7 @@ public class TinyRestClient {
     Object result;
     try {
       result = valueMethod.invoke(annotation, (Object[]) null);
-    } catch (Exception e) {
+    } catch (Exception e) { // TODO: Consider catching specific exception types
       LOGGER.error(
           "Cannot read the value "
               + annotation.annotationType().getSimpleName()

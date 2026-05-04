@@ -73,7 +73,7 @@ public class AsynchronousService {
     try {
       // some small tasks such as validation can be performed here.
       task.onPreCall();
-    } catch (Exception e) {
+    } catch (Exception e) { // TODO: Consider catching specific exception types
       task.onError(e);
       return;
     }

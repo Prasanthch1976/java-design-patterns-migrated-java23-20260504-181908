@@ -47,7 +47,7 @@ public class SpellbookDaoImpl extends DaoBaseImpl<Spellbook> implements Spellboo
       Query<Spellbook> query = session.createQuery(builderQuery);
       result = query.uniqueResult();
       tx.commit();
-    } catch (Exception e) {
+    } catch (Exception e) { // TODO: Consider catching specific exception types
       if (tx != null) {
         tx.rollback();
       }

@@ -57,7 +57,7 @@ public final class AppServlet extends HttpServlet {
       ClientPropertiesBean reqParams = new ClientPropertiesBean(req);
       req.setAttribute("properties", reqParams);
       requestDispatcher.forward(req, resp);
-    } catch (Exception e) {
+    } catch (Exception e) { // TODO: Consider catching specific exception types
       LOGGER.error("Exception occurred GET request processing ", e);
     }
   }
@@ -67,7 +67,7 @@ public final class AppServlet extends HttpServlet {
     resp.setContentType(CONTENT_TYPE);
     try (PrintWriter out = resp.getWriter()) {
       out.println(msgPartOne + " Post " + msgPartTwo);
-    } catch (Exception e) {
+    } catch (Exception e) { // TODO: Consider catching specific exception types
       LOGGER.error("Exception occurred POST request processing ", e);
     }
   }
@@ -77,7 +77,7 @@ public final class AppServlet extends HttpServlet {
     resp.setContentType(CONTENT_TYPE);
     try (PrintWriter out = resp.getWriter()) {
       out.println(msgPartOne + " Delete " + msgPartTwo);
-    } catch (Exception e) {
+    } catch (Exception e) { // TODO: Consider catching specific exception types
       LOGGER.error("Exception occurred DELETE request processing ", e);
     }
   }
@@ -87,7 +87,7 @@ public final class AppServlet extends HttpServlet {
     resp.setContentType(CONTENT_TYPE);
     try (PrintWriter out = resp.getWriter()) {
       out.println(msgPartOne + " Put " + msgPartTwo);
-    } catch (Exception e) {
+    } catch (Exception e) { // TODO: Consider catching specific exception types
       LOGGER.error("Exception occurred PUT request processing ", e);
     }
   }

@@ -110,7 +110,7 @@ class HotelTest {
     try (var connection = dataSource.getConnection();
         var statement = connection.createStatement()) {
       statement.execute(RoomSchemaSql.CREATE_SCHEMA_SQL);
-    } catch (Exception e) {
+    } catch (Exception e) { // TODO: Consider catching specific exception types
       throw new Exception(e.getMessage(), e);
     }
   }

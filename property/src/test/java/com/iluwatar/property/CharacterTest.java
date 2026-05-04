@@ -38,7 +38,7 @@ class CharacterTest {
 
   @Test
   void testPrototypeStats() {
-    final var prototype = new Character();
+    final var prototype = Character.valueOf();
 
     for (final var stat : Stats.values()) {
       assertFalse(prototype.has(stat));
@@ -57,10 +57,10 @@ class CharacterTest {
 
   @Test
   void testCharacterStats() {
-    final var prototype = new Character();
+    final var prototype = Character.valueOf();
     Arrays.stream(Stats.values()).forEach(stat -> prototype.set(stat, stat.ordinal()));
 
-    final var mage = new Character(Type.MAGE, prototype);
+    final var mage = Character.valueOf(Type.MAGE, prototype);
     for (final var stat : Stats.values()) {
       final var expectedValue = stat.ordinal();
       assertTrue(mage.has(stat));
@@ -70,7 +70,7 @@ class CharacterTest {
 
   @Test
   void testToString() {
-    final var prototype = new Character();
+    final var prototype = Character.valueOf();
     prototype.set(Stats.ARMOR, 1);
     prototype.set(Stats.AGILITY, 2);
     prototype.set(Stats.INTELLECT, 3);
@@ -83,7 +83,7 @@ class CharacterTest {
             """;
     assertEquals(message, prototype.toString());
 
-    final var stupid = new Character(Type.ROGUE, prototype);
+    final var stupid = Character.valueOf(Type.ROGUE, prototype);
     stupid.remove(Stats.INTELLECT);
     String expectedStupidString =
         """
@@ -94,7 +94,7 @@ class CharacterTest {
             """;
     assertEquals(expectedStupidString, stupid.toString());
 
-    final var weak = new Character("weak", prototype);
+    final var weak = Character.valueOf("weak", prototype);
     weak.remove(Stats.ARMOR);
     String expectedWeakString =
         """
@@ -108,32 +108,32 @@ class CharacterTest {
 
   @Test
   void testName() {
-    final var prototype = new Character();
+    final var prototype = Character.valueOf();
     prototype.set(Stats.ARMOR, 1);
     prototype.set(Stats.INTELLECT, 2);
     assertNull(prototype.name());
 
-    final var stupid = new Character(Type.ROGUE, prototype);
+    final var stupid = Character.valueOf(Type.ROGUE, prototype);
     stupid.remove(Stats.INTELLECT);
     assertNull(stupid.name());
 
-    final var weak = new Character("weak", prototype);
+    final var weak = Character.valueOf("weak", prototype);
     weak.remove(Stats.ARMOR);
     assertEquals("weak", weak.name());
   }
 
   @Test
   void testType() {
-    final var prototype = new Character();
+    final var prototype = Character.valueOf();
     prototype.set(Stats.ARMOR, 1);
     prototype.set(Stats.INTELLECT, 2);
     assertNull(prototype.type());
 
-    final var stupid = new Character(Type.ROGUE, prototype);
+    final var stupid = Character.valueOf(Type.ROGUE, prototype);
     stupid.remove(Stats.INTELLECT);
     assertEquals(Type.ROGUE, stupid.type());
 
-    final var weak = new Character("weak", prototype);
+    final var weak = Character.valueOf("weak", prototype);
     weak.remove(Stats.ARMOR);
     assertNull(weak.type());
   }

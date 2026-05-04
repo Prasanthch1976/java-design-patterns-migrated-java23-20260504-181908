@@ -61,7 +61,7 @@ class RetryConfigTest {
             retryableOperation.run();
             return null;
           });
-    } catch (Exception e) {
+    } catch (Exception e) { // TODO: Consider catching specific exception types
       // Expected exception
     }
     long endTime = System.currentTimeMillis();

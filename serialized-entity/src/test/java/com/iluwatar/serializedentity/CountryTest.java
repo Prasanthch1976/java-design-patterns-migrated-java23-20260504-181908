@@ -84,7 +84,7 @@ public class CountryTest {
       Country China = new Country(86, "China", "Asia", "Chinese");
 
       assertEquals(China, country);
-    } catch (Exception e) {
+    } catch (Exception e) { // TODO: Consider catching specific exception types
       LOGGER.error("Error occurred: ", e);
     }
     try {

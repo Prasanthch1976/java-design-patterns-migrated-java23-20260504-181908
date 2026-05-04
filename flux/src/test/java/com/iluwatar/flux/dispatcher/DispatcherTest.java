@@ -58,7 +58,7 @@ class DispatcherTest {
 
     final var field = Dispatcher.class.getDeclaredField("instance");
     field.setAccessible(true);
-    field.set(Dispatcher.getInstance(), constructor.newInstance());
+    field.set(Dispatcher.getInstance(), constructor.getDeclaredConstructor().newInstance() // Migration: Deprecated Class.newInstance() - Source: Java 21 → Target: Java 23);
   }
 
   @Test

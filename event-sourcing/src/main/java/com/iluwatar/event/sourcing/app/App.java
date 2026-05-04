@@ -74,23 +74,23 @@ public class App {
     LOGGER.info("Creating the accounts............");
 
     eventProcessor.process(
-        new AccountCreateEvent(0, new Date().getTime(), ACCOUNT_OF_DAENERYS, "Daenerys Targaryen"));
+        new AccountCreateEvent(0, System.currentTimeMillis(), ACCOUNT_OF_DAENERYS, "Daenerys Targaryen"));
 
     eventProcessor.process(
-        new AccountCreateEvent(1, new Date().getTime(), ACCOUNT_OF_JON, "Jon Snow"));
+        new AccountCreateEvent(1, System.currentTimeMillis(), ACCOUNT_OF_JON, "Jon Snow"));
 
     LOGGER.info("Do some money operations............");
 
     eventProcessor.process(
         new MoneyDepositEvent(
-            2, new Date().getTime(), ACCOUNT_OF_DAENERYS, new BigDecimal("100000")));
+            2, System.currentTimeMillis(), ACCOUNT_OF_DAENERYS, new BigDecimal("100000")));
 
     eventProcessor.process(
-        new MoneyDepositEvent(3, new Date().getTime(), ACCOUNT_OF_JON, new BigDecimal("100")));
+        new MoneyDepositEvent(3, System.currentTimeMillis(), ACCOUNT_OF_JON, new BigDecimal("100")));
 
     eventProcessor.process(
         new MoneyTransferEvent(
-            4, new Date().getTime(), new BigDecimal("10000"), ACCOUNT_OF_DAENERYS, ACCOUNT_OF_JON));
+            4, System.currentTimeMillis(), new BigDecimal("10000"), ACCOUNT_OF_DAENERYS, ACCOUNT_OF_JON));
 
     LOGGER.info("...............State:............");
     LOGGER.info(AccountAggregate.getAccount(ACCOUNT_OF_DAENERYS).toString());

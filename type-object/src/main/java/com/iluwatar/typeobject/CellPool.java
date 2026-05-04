@@ -49,7 +49,7 @@ public class CellPool {
     this.pool = new ArrayList<>(num);
     try {
       this.randomCode = assignRandomCandytypes();
-    } catch (Exception e) {
+    } catch (Exception e) { // TODO: Consider catching specific exception types
       LOGGER.error("Error occurred: ", e);
       // manually initialising this.randomCode
       this.randomCode = new Candy[5];

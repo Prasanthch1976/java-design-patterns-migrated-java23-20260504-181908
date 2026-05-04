@@ -53,7 +53,7 @@ public class ServiceExecutor implements Runnable {
 
         Thread.sleep(1000);
       }
-    } catch (Exception e) {
+    } catch (Exception e) { // TODO: Consider catching specific exception types
       LOGGER.error(e.getMessage());
     }
   }

@@ -50,8 +50,8 @@ public class Dispatcher {
   Command getCommand(String request) {
     var commandClass = getCommandClass(request);
     try {
-      return (Command) commandClass.getDeclaredConstructor().newInstance();
-    } catch (Exception e) {
+      return (Command) commandClass.getDeclaredConstructor().getDeclaredConstructor().newInstance() // Migration: Deprecated Class.newInstance() - Source: Java 21 → Target: Java 23;
+    } catch (Exception e) { // TODO: Consider catching specific exception types
       throw new ApplicationException(e);
     }
   }

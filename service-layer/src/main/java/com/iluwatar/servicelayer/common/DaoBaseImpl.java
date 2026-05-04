@@ -67,7 +67,7 @@ public abstract class DaoBaseImpl<E extends BaseEntity> implements Dao<E> {
       Query<E> query = session.createQuery(builderQuery);
       result = query.uniqueResult();
       tx.commit();
-    } catch (Exception e) {
+    } catch (Exception e) { // TODO: Consider catching specific exception types
       if (tx != null) {
         tx.rollback();
       }
@@ -83,7 +83,7 @@ public abstract class DaoBaseImpl<E extends BaseEntity> implements Dao<E> {
       tx = session.beginTransaction();
       session.persist(entity);
       tx.commit();
-    } catch (Exception e) {
+    } catch (Exception e) { // TODO: Consider catching specific exception types
       if (tx != null) {
         tx.rollback();
       }
@@ -99,7 +99,7 @@ public abstract class DaoBaseImpl<E extends BaseEntity> implements Dao<E> {
       tx = session.beginTransaction();
       result = (E) session.merge(entity);
       tx.commit();
-    } catch (Exception e) {
+    } catch (Exception e) { // TODO: Consider catching specific exception types
       if (tx != null) {
         tx.rollback();
       }
@@ -115,7 +115,7 @@ public abstract class DaoBaseImpl<E extends BaseEntity> implements Dao<E> {
       tx = session.beginTransaction();
       session.delete(entity);
       tx.commit();
-    } catch (Exception e) {
+    } catch (Exception e) { // TODO: Consider catching specific exception types
       if (tx != null) {
         tx.rollback();
       }
@@ -135,7 +135,7 @@ public abstract class DaoBaseImpl<E extends BaseEntity> implements Dao<E> {
       builderQuery.select(root);
       Query<E> query = session.createQuery(builderQuery);
       result = query.getResultList();
-    } catch (Exception e) {
+    } catch (Exception e) { // TODO: Consider catching specific exception types
       if (tx != null) {
         tx.rollback();
       }

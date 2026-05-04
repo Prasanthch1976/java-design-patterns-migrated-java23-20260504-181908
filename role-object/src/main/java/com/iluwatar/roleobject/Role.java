@@ -47,7 +47,7 @@ public enum Role {
   public <T extends CustomerRole> Optional<T> instance() {
     var typeCst = this.typeCst;
     try {
-      return (Optional<T>) Optional.of(typeCst.getDeclaredConstructor().newInstance());
+      return (Optional<T>) Optional.of(typeCst.getDeclaredConstructor().getDeclaredConstructor().newInstance() // Migration: Deprecated Class.newInstance() - Source: Java 21 → Target: Java 23);
     } catch (InstantiationException
         | IllegalAccessException
         | NoSuchMethodException

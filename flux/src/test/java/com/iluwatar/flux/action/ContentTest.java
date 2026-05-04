@@ -37,7 +37,7 @@ class ContentTest {
     for (final var content : Content.values()) {
       final var toString = content.toString();
       assertNotNull(toString);
-      assertFalse(toString.trim().isEmpty());
+      assertFalse(toString.isBlank());
     }
   }
 }

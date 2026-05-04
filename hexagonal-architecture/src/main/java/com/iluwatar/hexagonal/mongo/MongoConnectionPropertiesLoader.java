@@ -46,7 +46,7 @@ public class MongoConnectionPropertiesLoader {
         properties.load(fin);
         host = properties.getProperty("mongo-host");
         port = Integer.parseInt(properties.getProperty("mongo-port"));
-      } catch (Exception e) {
+      } catch (Exception e) { // TODO: Consider catching specific exception types
         // error occurred, use default properties
         LOGGER.error("Error occurred: ", e);
       }

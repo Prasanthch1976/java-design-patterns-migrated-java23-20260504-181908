@@ -52,7 +52,7 @@ public class AlbumListPage extends Page {
     try {
       page = this.webClient.getPage(PAGE_URL);
     } catch (IOException e) {
-      e.printStackTrace();
+      e.printStackTrace() // TODO: Consider using proper logging (e.g., java.util.logging or SLF4J);
     }
     return this;
   }
@@ -78,7 +78,7 @@ public class AlbumListPage extends Page {
           anchor.click();
           return new AlbumPage(webClient);
         } catch (IOException e) {
-          e.printStackTrace();
+          e.printStackTrace() // TODO: Consider using proper logging (e.g., java.util.logging or SLF4J);
         }
       }
     }

@@ -61,7 +61,7 @@ public class FileLoader implements Serializable {
       var result = br.lines().collect(Collectors.joining("\n"));
       this.loaded = true;
       return result;
-    } catch (Exception e) {
+    } catch (Exception e) { // TODO: Consider catching specific exception types
       LOGGER.error("File {} does not exist", dataFileName);
     }
 

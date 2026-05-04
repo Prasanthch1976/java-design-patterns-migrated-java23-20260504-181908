@@ -146,7 +146,7 @@ public final class App {
     } catch (ServiceUnavailableException e) {
       failedRequests.incrementAndGet();
       LOGGER.warn("Client {}: {}.{} - SERVICE UNAVAILABLE", clientId, service, operation);
-    } catch (Exception e) {
+    } catch (Exception e) { // TODO: Consider catching specific exception types
       failedRequests.incrementAndGet();
       LOGGER.error("Client {}: {}.{} - ERROR: {}", clientId, service, operation, e.getMessage());
     }

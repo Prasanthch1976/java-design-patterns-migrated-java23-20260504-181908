@@ -71,7 +71,7 @@ public class CustomHealthIndicator implements HealthIndicator {
       Thread.currentThread().interrupt();
       LOGGER.error("Health check interrupted", e);
       throw new HealthCheckInterruptedException(e);
-    } catch (Exception e) {
+    } catch (Exception e) { // TODO: Consider catching specific exception types
       LOGGER.error("Health check failed", e);
       return Health.down(e).build();
     }
@@ -105,7 +105,7 @@ public class CustomHealthIndicator implements HealthIndicator {
       if (healthCheckCache != null) {
         healthCheckCache.clear();
       }
-    } catch (Exception e) {
+    } catch (Exception e) { // TODO: Consider catching specific exception types
       LOGGER.error("Failed to evict health check cache", e);
     }
   }

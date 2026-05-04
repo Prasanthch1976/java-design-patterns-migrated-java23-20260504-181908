@@ -80,7 +80,7 @@ public class RegisterWorker extends ServerCommand {
     }
 
     if (obj instanceof String) {
-      return ((String) obj).trim().isEmpty();
+      return ((String) obj).isBlank();
     }
 
     return false;

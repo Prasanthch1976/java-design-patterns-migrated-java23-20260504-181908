@@ -53,7 +53,7 @@ public class AppTest {
               try {
                 Gateway serviceA = gatewayFactory.getGateway("ServiceA");
                 serviceA.execute();
-              } catch (Exception e) {
+              } catch (Exception e) { // TODO: Consider catching specific exception types
                 fail("Service A should not throw an exception.");
               }
             });
@@ -71,7 +71,7 @@ public class AppTest {
               try {
                 Gateway serviceB = gatewayFactory.getGateway("ServiceB");
                 serviceB.execute();
-              } catch (Exception e) {
+              } catch (Exception e) { // TODO: Consider catching specific exception types
                 fail("Service B should not throw an exception.");
               }
             });
@@ -89,7 +89,7 @@ public class AppTest {
               try {
                 Gateway serviceC = gatewayFactory.getGateway("ServiceC");
                 serviceC.execute();
-              } catch (Exception e) {
+              } catch (Exception e) { // TODO: Consider catching specific exception types
                 fail("Service C should not throw an exception.");
               }
             });
@@ -104,7 +104,7 @@ public class AppTest {
       ExternalServiceC serviceC = (ExternalServiceC) gatewayFactory.getGateway("ServiceC");
       serviceC.error();
       fail("Service C should throw an exception.");
-    } catch (Exception e) {
+    } catch (Exception e) { // TODO: Consider catching specific exception types
       assertEquals("Service C encountered an error", e.getMessage());
     }
   }

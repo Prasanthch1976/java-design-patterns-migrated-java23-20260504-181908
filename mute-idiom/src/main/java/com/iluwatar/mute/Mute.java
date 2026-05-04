@@ -47,7 +47,7 @@ public final class Mute {
   public static void mute(CheckedRunnable runnable) {
     try {
       runnable.run();
-    } catch (Exception e) {
+    } catch (Exception e) { // TODO: Consider catching specific exception types
       throw new AssertionError(e);
     }
   }
@@ -63,8 +63,8 @@ public final class Mute {
   public static void loggedMute(CheckedRunnable runnable) {
     try {
       runnable.run();
-    } catch (Exception e) {
-      e.printStackTrace();
+    } catch (Exception e) { // TODO: Consider catching specific exception types
+      e.printStackTrace() // TODO: Consider using proper logging (e.g., java.util.logging or SLF4J);
     }
   }
 }

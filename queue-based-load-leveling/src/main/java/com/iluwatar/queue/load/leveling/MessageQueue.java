@@ -51,7 +51,7 @@ public class MessageQueue {
       if (null != msg) {
         blkQueue.add(msg);
       }
-    } catch (Exception e) {
+    } catch (Exception e) { // TODO: Consider catching specific exception types
       LOGGER.error(e.getMessage());
     }
   }
@@ -63,7 +63,7 @@ public class MessageQueue {
   public Message retrieveMsg() {
     try {
       return blkQueue.poll();
-    } catch (Exception e) {
+    } catch (Exception e) { // TODO: Consider catching specific exception types
       LOGGER.error(e.getMessage());
     }
     return null;

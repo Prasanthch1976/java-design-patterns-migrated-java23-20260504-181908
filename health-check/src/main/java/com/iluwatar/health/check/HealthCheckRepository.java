@@ -51,7 +51,7 @@ public class HealthCheckRepository {
   public Integer checkHealth() {
     try {
       return (Integer) entityManager.createNativeQuery("SELECT 1").getSingleResult();
-    } catch (Exception e) {
+    } catch (Exception e) { // TODO: Consider catching specific exception types
       LOGGER.error("Health check query failed", e);
       throw e;
     }
@@ -72,7 +72,7 @@ public class HealthCheckRepository {
       entityManager.flush();
       HealthCheck retrievedHealthCheck = entityManager.find(HealthCheck.class, healthCheck.getId());
       entityManager.remove(retrievedHealthCheck);
-    } catch (Exception e) {
+    } catch (Exception e) { // TODO: Consider catching specific exception types
       LOGGER.error("Test transaction failed", e);
       throw e;
     }
